@@ -8,9 +8,8 @@ import { mountAttention } from './attention.js';
 import { mountOverfitting } from './overfitting.js';
 import { mountTimelineExplorer } from './timeline-explorer.js';
 import { mountProjectPlanner } from './project-planner.js';
+import { mountGridWorld } from './gridworld.js';
 import { renderMath } from '../utils.js';
-
-const EARLY_TIMELINE_IDS = ['1943-mcculloch-pitts', '1950-turing', '1956-dartmouth', '1958-rosenblatt'];
 
 const MOUNTERS = {
   regression: (container) => mountRegression(container),
@@ -22,7 +21,7 @@ const MOUNTERS = {
   attention: (container) => mountAttention(container),
   overfitting: (container) => mountOverfitting(container),
   planner: (container) => mountProjectPlanner(container),
-  'timeline-early': (container) => mountTimelineExplorer(container, { ids: EARLY_TIMELINE_IDS, showFilters: false }),
+  gridworld: (container) => mountGridWorld(container),
   'timeline-modern': (container) => mountTimelineExplorer(container, { showFilters: true }),
 };
 

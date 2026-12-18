@@ -403,7 +403,7 @@ export const TIMELINE = [
     importance:
       'Go has far more possible positions than chess, so brute-force search is impossible. AlphaGo showed that learned intuition-like evaluation plus search and reinforcement learning could master an open-ended board game.',
     connection:
-      'AlphaGo and its successor AlphaZero demonstrated the power of combining deep learning with reinforcement learning. The same ingredients — neural networks, data, search and feedback — recur across modern AI.',
+      'AlphaGo and its successor AlphaZero demonstrated the power of combining deep learning with reinforcement learning. The same ingredients — neural networks, data, search and feedback — recur across modern AI. Lesson 07 explains how reinforcement learning works.',
     caution:
       'AlphaGo was a specialised Go system, not a general reasoner. Its later versions relied less on human data, but its rules and objective were still carefully designed by humans.',
     source: {

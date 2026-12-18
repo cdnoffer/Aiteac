@@ -2792,3 +2792,362 @@
     padding: 12px 15px 14px;
   }
 }
+
+/* ---------- Q-learning grid world ---------- */
+
+.gw-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--chart-plot-bg, var(--surface-2));
+}
+
+.gw-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  aspect-ratio: 1 / 0.95;
+  min-width: 0;
+  padding: 5px 2px 3px;
+  border: 2px solid var(--ink, #172554);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display, var(--font-sans));
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #a9c9ff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.gw-cell:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #8fb8ff;
+}
+
+.gw-cell:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #a9c9ff;
+}
+
+.gw-cell:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gw-cell--start {
+  background: var(--accent-soft);
+}
+
+.gw-cell--goal {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.gw-cell--hazard {
+  background: var(--highlight-soft);
+  border-color: var(--highlight);
+  color: var(--highlight);
+}
+
+.gw-cell.is-selected {
+  box-shadow: 0 0 0 3px var(--accent), 3px 3px 0 var(--ink, #172554);
+}
+
+.gw-cell.is-path::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px dashed var(--pop-border, var(--accent-border));
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.gw-cell__badge {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gw-cell__center {
+  font-size: clamp(1rem, 2.1vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gw-cell__center--glyph {
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+}
+
+.gw-cell__value {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1vw, 0.65rem);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gw-cell--goal .gw-cell__value,
+.gw-cell--hazard .gw-cell__value {
+  color: inherit;
+}
+
+.gw-detail {
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.gw-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  color: var(--text-2);
+  font-size: 0.74rem;
+}
+
+.gw-detail__head strong {
+  color: var(--text);
+}
+
+.gw-detail__list {
+  display: grid;
+  gap: 4px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gw-detail__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.gw-detail__list li.is-best {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.gw-detail__action {
+  font-family: var(--font-mono);
+  font-weight: 650;
+}
+
+.gw-detail__q {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.gw-detail__list li.is-best .gw-detail__q {
+  color: var(--accent);
+}
+
+.gw-detail__q em {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gw-detail__note,
+.gw-detail__empty {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.demo--gridworld .demo-hint {
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .gw-grid {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .gw-cell {
+    border-radius: 8px;
+    padding: 4px 1px 2px;
+  }
+
+  .gw-cell__badge {
+    top: 1px;
+    left: 3px;
+    font-size: 0.48rem;
+  }
+
+  .gw-cell__value {
+    font-size: 0.52rem;
+  }
+}
+
+/* ---------- Gradient descent lab: larger chart and data preview ---------- */
+
+.demo--gradient .demo__grid--chart-controls {
+  grid-template-columns: minmax(0, 1.36fr) minmax(285px, 0.74fr);
+}
+
+.demo--gradient .chart-tick {
+  font-size: 15px;
+}
+
+.demo--gradient .chart-axis-label {
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+.demo--gradient .chart-annotation {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.demo--gradient .chart-line--loss {
+  stroke-width: 3.8;
+}
+
+.demo--gradient .guide-line--teal {
+  stroke-width: 1.6;
+}
+
+.demo--gradient .trajectory-line {
+  stroke-width: 3;
+  opacity: 0.62;
+}
+
+.demo--gradient .trajectory-point {
+  stroke: var(--chart-bg);
+  stroke-width: 1.6;
+}
+
+.demo--gradient .tangent-line {
+  stroke-width: 3.2;
+}
+
+.demo--gradient .current-point-ring {
+  stroke-width: 2.6;
+  opacity: 0.4;
+}
+
+.demo--gradient .current-point {
+  stroke-width: 2.8;
+}
+
+.demo--gradient .next-point {
+  stroke-width: 2.6;
+}
+
+.demo--gradient .chart-warning-text {
+  font-size: 14.5px;
+}
+
+.demo--gradient .metric-grid--three {
+  gap: 6px;
+}
+
+.demo--gradient .metric-card {
+  padding: 8px 6px;
+}
+
+.demo--gradient .metric-card__label {
+  overflow: visible;
+  font-size: 0.58rem;
+  line-height: 1.25;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.demo--gradient .metric-card__value,
+.demo--gradient .metric-grid--three .metric-card__value {
+  font-size: 0.9rem;
+  letter-spacing: -0.02em;
+}
+
+.gd-data {
+  margin-top: 12px;
+  padding: 11px 12px 9px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--chart-bg);
+}
+
+.gd-data__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 5px;
+}
+
+.gd-data__head .demo-panel__eyebrow {
+  margin-bottom: 0;
+}
+
+.gd-data__model {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gd-data__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gd-data .chart-tick {
+  font-size: 14px;
+}
+
+.gd-data .chart-axis-label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.gd-fit-line {
+  stroke: var(--teal);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.gd-point {
+  fill: var(--highlight);
+  stroke: var(--chart-bg);
+  stroke-width: 2;
+}
+
+@media (max-width: 980px) {
+  .demo--gradient .demo__grid--chart-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

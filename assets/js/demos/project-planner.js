@@ -46,6 +46,17 @@ const CONCEPTS = [
     limitations: 'Computationally expensive at scale, can suffer vanishing or exploding gradients, and computes only local sensitivity — not an explanation.',
   },
   {
+    id: 'reinforcement-learning',
+    label: 'Reinforcement Learning',
+    lesson: 7,
+    equation: 'Q(s,a) ← Q(s,a) + α[r + γ max Q(s′,a′) − Q(s,a)]',
+    what: 'A way of learning decisions by interacting with an environment and improving from rewards and penalties.',
+    maths: 'Explain the Q-learning update: define s, a, r, α, γ and the temporal-difference error, then work through one numerical update as in Lesson 07.',
+    history: 'From Samuel’s checkers program and TD-Gammon (1992) to DQN playing Atari from pixels (2013–2015), AlphaGo (2016) and RLHF for language models.',
+    applications: 'Game playing, robot control, recommendation systems and the human-feedback stage of training language assistants.',
+    limitations: 'Sample inefficiency, unstable training, reward hacking and unsafe exploration; a policy trained in simulation may fail in the real world.',
+  },
+  {
     id: 'self-attention',
     label: 'Self-Attention',
     lesson: 8,

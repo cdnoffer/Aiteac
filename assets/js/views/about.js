@@ -5,13 +5,13 @@ import { LESSONS, COURSE_STATS } from '../data/lessons/index.js';
 import { $, escapeHTML } from '../utils.js';
 
 const SESSION_PLAN = [
-  { session: '1', lesson: 'Lesson 01 · The Birth of Artificial Intelligence', extra: 'Timeline discussion; exit ticket' },
+  { session: '1', lesson: 'Lesson 01 · The History of Artificial Intelligence', extra: 'Full timeline exploration; discussion and exit ticket' },
   { session: '2', lesson: 'Lesson 02 · Mathematical Foundations of AI', extra: 'Coordinate plane demonstration' },
   { session: '3', lesson: 'Lesson 03 · Linear Regression', extra: 'Lab 01: Linear Regression (Lab 05: KNN as extension)' },
   { session: '4', lesson: 'Lesson 04 · How Machines Learn: Optimisation', extra: 'Lab 02: Gradient Descent' },
   { session: '5', lesson: 'Lesson 05 · Artificial Neurons and the Perceptron', extra: 'Lab 03: Artificial Neuron' },
   { session: '6', lesson: 'Lesson 06 · Deep Learning and Neural Networks', extra: 'Lab 04: Neural Network' },
-  { session: '7', lesson: 'Lesson 07 · The History of Modern AI', extra: 'Full timeline exploration' },
+  { session: '7', lesson: 'Lesson 07 · Reinforcement Learning', extra: 'The Learning Agent: train a Q-learning grid-world agent' },
   { session: '8', lesson: 'Lesson 08 · Transformers and Large Language Models', extra: 'Lab 06: Self-Attention' },
   { session: '9', lesson: 'Lesson 09 · Limitations and Problems in AI', extra: 'Overfitting demonstration; structured discussion' },
   { session: '10', lesson: 'Lesson 10 · The Future of Artificial Intelligence', extra: 'Final activity planning and presentations' },
@@ -103,7 +103,7 @@ export function renderAbout(app) {
             </table>
           </div>
           <div class="teacher-tips">
-            <div class="teacher-tip"><strong>Before the lesson</strong><p>Open the lesson in Teaching Mode and step through the slides once. Every demo runs locally; check that the projector shows the dark presentation layout clearly.</p></div>
+            <div class="teacher-tip"><strong>Before the lesson</strong><p>Open the lesson in Teaching Mode and step through the slides once. Every demo runs locally; check that the projector shows the light presentation layout clearly.</p></div>
             <div class="teacher-tip"><strong>During the lesson</strong><p>Ask students to predict what a slider will do before moving it. Pause on quiz slides and ask for a vote before pressing <kbd>R</kbd> to reveal the answer.</p></div>
             <div class="teacher-tip"><strong>Without student devices</strong><p>Use a single projector for demonstrations and discussions. Print the lesson worksheet for individual written practice. Each lesson includes classroom-based alternatives and discussion prompts.</p></div>
           </div>

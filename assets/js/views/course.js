@@ -46,7 +46,7 @@ export function renderCourse(app, params, query) {
           <div>
             <div class="eyebrow">Curriculum</div>
             <h1>The Course</h1>
-            <p class="page-head__lead">Ten lessons that build from one question — <em>can machines think?</em> — to the mathematics of learning, neural networks, Transformers and the limits of modern AI.</p>
+            <p class="page-head__lead">Ten lessons that build from one question — <em>can machines think?</em> — to the history of AI, the mathematics of learning, neural networks, reinforcement learning, Transformers and the limits of modern AI.</p>
           </div>
           <div class="page-head__aside">
             <div class="info-tile"><strong>${LESSONS.length}</strong><span>lessons · ${LESSONS.reduce((sum, lesson) => sum + lesson.duration, 0)} minutes</span></div>
@@ -59,11 +59,11 @@ export function renderCourse(app, params, query) {
 
     <div class="container course-body">
       <section class="course-path" aria-label="How the course builds">
-        <div class="course-path__step"><span class="course-path__num">A</span><div><strong>Foundations</strong><span>Lessons 01–02 · The big question and the mathematical language</span></div></div>
+        <div class="course-path__step"><span class="course-path__num">A</span><div><strong>Foundations</strong><span>Lessons 01–02 · AI’s history and the mathematical language</span></div></div>
         <div class="course-path__arrow" aria-hidden="true">${icon('arrowRight', 18)}</div>
         <div class="course-path__step"><span class="course-path__num">B</span><div><strong>Learning machines</strong><span>Lessons 03–06 · Regression, optimisation, neurons and deep networks</span></div></div>
         <div class="course-path__arrow" aria-hidden="true">${icon('arrowRight', 18)}</div>
-        <div class="course-path__step"><span class="course-path__num">C</span><div><strong>Modern AI & consequences</strong><span>Lessons 07–10 · History, Transformers, limitations and the future</span></div></div>
+        <div class="course-path__step"><span class="course-path__num">C</span><div><strong>Modern AI & consequences</strong><span>Lessons 07–10 · Reinforcement learning, Transformers, limitations and the future</span></div></div>
       </section>
 
       <nav class="category-jump" aria-label="Jump to a subject area">

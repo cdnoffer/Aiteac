@@ -251,7 +251,7 @@ export default {
         'History shows both genuine progress and repeated hype; society must decide how the technology is used.',
       ],
       body: raw`
-        <p class="lead">Ten lessons ago, AI may have looked like a single mysterious technology. Now you have seen the pieces. Here is the entire course as one connected idea.</p>
+        <p class="lead">At the start of this course, AI may have looked like a single mysterious technology. Now you have seen the pieces. Here is the entire course as one connected idea.</p>
 
         <div class="table-wrap">
           <table class="data-table">

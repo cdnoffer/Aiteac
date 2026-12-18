@@ -347,7 +347,7 @@ export default {
               <tr><td>Vectors</td><td>Lesson 05: a neuron combines an input vector with a weight vector. Lesson 08: word embeddings.</td></tr>
               <tr><td>Matrices</td><td>Lesson 06: each neural-network layer multiplies by a weight matrix. Lesson 08: query, key and value matrices.</td></tr>
               <tr><td>Probability</td><td>Lesson 08: softmax turns scores into a probability distribution over tokens.</td></tr>
-              <tr><td>Statistical relationships</td><td>Lessons 03, 07 and 09: learning patterns from data, evaluating models and avoiding spurious correlations.</td></tr>
+              <tr><td>Statistical relationships</td><td>Lessons 01, 03 and 09: learning patterns from data, evaluating models and avoiding spurious correlations.</td></tr>
             </tbody>
           </table>
         </div>

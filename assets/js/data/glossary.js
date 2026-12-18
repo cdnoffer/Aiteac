@@ -48,7 +48,7 @@ export const GLOSSARY = [
     simple: 'Building intelligence from many simple connected “neurons” that learn by changing their connections.',
     notation: '',
     related: ['Neural Network', 'Perceptron', 'Deep Learning'],
-    lesson: 7,
+    lesson: 1,
   },
   {
     term: 'AI Winter',
@@ -58,7 +58,7 @@ export const GLOSSARY = [
     simple: 'A “cold” period when promises about AI outran results, so money and interest dried up.',
     notation: '',
     related: ['Expert System', 'Symbolic AI', 'Connectionism'],
-    lesson: 7,
+    lesson: 1,
   },
   {
     term: 'Narrow AI',
@@ -178,7 +178,7 @@ export const GLOSSARY = [
     simple: 'Sorting something into one of a set of categories.',
     notation: String.raw`\hat{y} \in \{1, 2, \ldots, C\}`,
     related: ['Regression', 'K-Nearest Neighbours', 'Supervised Learning'],
-    lesson: 7,
+    lesson: 3,
   },
   {
     term: 'Supervised Learning',
@@ -207,7 +207,47 @@ export const GLOSSARY = [
       'Learning how to act by interacting with an environment and receiving rewards or penalties. The learner balances exploring new actions with using actions that already work well.',
     simple: 'Learning by trial and error, with rewards for good choices and penalties for bad ones.',
     notation: String.raw`a_t = \pi(s_t)`,
-    related: ['Supervised Learning', 'Neural Network', 'AlphaGo'],
+    related: ['Agent', 'Policy', 'Reward', 'Q-Learning', 'AlphaGo'],
+    lesson: 7,
+  },
+  {
+    term: 'Agent',
+    category: 'Learning',
+    definition:
+      'The learner or decision-maker in reinforcement learning. At each step the agent observes the state of its environment, chooses an action and receives a reward.',
+    simple: 'The part of an AI system that looks at the situation, chooses what to do and learns from the result.',
+    notation: String.raw`a_t \sim \pi(\cdot \mid s_t)`,
+    related: ['Reinforcement Learning', 'Policy', 'Reward'],
+    lesson: 7,
+  },
+  {
+    term: 'Policy',
+    category: 'Learning',
+    definition:
+      'A rule or function that tells an agent which action to take in each state. In reinforcement learning, the goal is to learn a policy that maximises expected return.',
+    simple: 'The agent’s strategy for deciding what to do next.',
+    notation: String.raw`\pi(a \mid s)`,
+    related: ['Reinforcement Learning', 'Agent', 'Q-Learning'],
+    lesson: 7,
+  },
+  {
+    term: 'Reward',
+    category: 'Learning',
+    definition:
+      'A number the environment returns to an agent after an action, indicating how good or bad that step was. Rewards define the objective the agent learns to optimise.',
+    simple: 'A score for a single step — a bonus for a good move or a penalty for a bad one.',
+    notation: String.raw`r_{t+1} \in \mathbb{R}`,
+    related: ['Reinforcement Learning', 'Q-Learning', 'Reward Hacking'],
+    lesson: 7,
+  },
+  {
+    term: 'Q-Learning',
+    category: 'Learning',
+    definition:
+      'A reinforcement learning method that learns an action-value table Q(s,a) and updates each estimate toward the reward plus the discounted best value of the next state.',
+    simple: 'A way for an agent to keep score of how good each action is in each situation and improve those scores from experience.',
+    notation: String.raw`Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\big]`,
+    related: ['Reinforcement Learning', 'Policy', 'Agent', 'Reward'],
     lesson: 7,
   },
   {
@@ -550,6 +590,16 @@ export const GLOSSARY = [
     notation: String.raw`P(t_k \mid t_1, \ldots, t_{k-1})`,
     related: ['Transformer', 'Tokenisation', 'Embedding', 'Hallucination'],
     lesson: 8,
+  },
+  {
+    term: 'Reinforcement Learning from Human Feedback (RLHF)',
+    category: 'Modern AI',
+    definition:
+      'A training method in which human preference comparisons are used to train a reward model, and reinforcement learning then optimises a language model against that reward.',
+    simple: 'Teaching an AI assistant by having people compare answers, then training the assistant to produce the kind of answers people prefer.',
+    notation: '',
+    related: ['Reinforcement Learning', 'Large Language Model', 'Reward'],
+    lesson: 7,
   },
   {
     term: 'Hallucination',

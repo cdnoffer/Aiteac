@@ -32,12 +32,12 @@ All asset and link paths are relative, so the site works at a repository subpath
 | **Home** | Scientific hero visualisation, course introduction, six subject areas, all ten lessons with saved completion progress, Reading/Teaching mode overview |
 | **Course** | Learning path, subject-area navigation and ten lesson cards with links to reading, teaching and worksheet views |
 | **Lessons 01–10** | Full reading-mode lessons: objectives, essential question, detailed explanations, formula boxes with symbol tables, worked examples, “Try it” checks, historical context, references and a summary |
-| **Interactive demonstrations** | Linear regression, gradient descent, artificial neuron, neural network, K-nearest neighbours, self-attention, plus coordinate plane, overfitting, early/full historical timelines and a final-activity planner |
+| **Interactive demonstrations** | Linear regression, gradient descent, artificial neuron, neural network, K-nearest neighbours, self-attention, plus coordinate plane, overfitting, a Q-learning grid world, the full historical timeline and a final-activity planner |
 | **Teaching Mode** | Full-screen presentation layout built from the same lesson data, with keyboard navigation, progress indicator, embedded demos, hidden-until-revealed quiz answers, fullscreen support and a Teacher panel |
 | **Mathematics reference** | 25 topics across algebra, linear algebra, probability & statistics, calculus and optimisation. Every topic has a definition, notation, symbol table, worked example, AI connection and common mistakes, labelled Introductory/Intermediate/Advanced |
 | **Formula cards** | 12 concise formula cards plus a printable formula sheet |
 | **AI Timeline** | 25 expandable milestones from 1943 to 2024 with people, discovery, significance, connection to later work, a “Fact vs interpretation” note and a source link |
-| **Glossary** | 60 searchable terms with definition, simple explanation, notation, related concepts and related lesson/lab |
+| **Glossary** | 65 searchable terms with definition, simple explanation, notation, related concepts and related lesson/lab |
 | **Printable worksheets** | One worksheet per lesson with working space and an optional teacher answer key on a separate print page |
 | **About** | Course rationale, teacher guide with a ten-session plan, keyboard shortcuts, privacy notes, accuracy statement and credits |
 | **Learning progress** | Optional completion checkmarks stored only in the browser’s `localStorage`; can be reset from Home or About |
@@ -89,7 +89,7 @@ The Teacher panel lets you jump to any slide, open any of the six laboratories d
 │       │   ├── meta.js         # Titles/descriptions/notes for demos and the six labs
 │       │   ├── index.js        # Demo mount registry
 │       │   ├── regression.js, gradient-descent.js, neuron.js, network.js, knn.js, attention.js
-│       │   ├── coordinate-plane.js, overfitting.js, timeline-explorer.js, project-planner.js, hero-network.js
+│       │   ├── coordinate-plane.js, overfitting.js, gridworld.js, timeline-explorer.js, project-planner.js, hero-network.js
 │       └── views/
 │           ├── home.js, course.js, lesson.js, teaching.js, mathematics.js, timeline.js,
 │           └── lab.js, glossary.js, about.js, print.js

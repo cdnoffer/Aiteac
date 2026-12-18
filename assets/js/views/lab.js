@@ -143,6 +143,7 @@ export function renderLabs(app) {
         </div>
         <div class="lab-more__links">
           <a href="#/lesson/2?section=interactive-coordinate"><span>${icon('sliders', 16)} The Coordinate Plane</span><small>Change gradient and intercept in Lesson 02</small></a>
+          <a href="#/lesson/7?section=interactive-gridworld"><span>${icon('layers', 16)} The Learning Agent</span><small>Train a Q-learning agent in Lesson 07</small></a>
           <a href="#/lesson/9?section=interactive-overfitting"><span>${icon('layers', 16)} Overfitting and Underfitting</span><small>Change polynomial degree in Lesson 09</small></a>
           <a href="#/timeline"><span>${icon('clock', 16)} The Full AI Timeline</span><small>Explore every milestone and era</small></a>
         </div>

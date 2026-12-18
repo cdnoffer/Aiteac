@@ -49,7 +49,7 @@ export function renderTimeline(app) {
       <div class="timeline-footnote">
         <h2>About this timeline</h2>
         <p>Dates and descriptions were checked against the original papers, publisher records and the reference works linked in each entry. Where a popular story oversimplifies the history — for example, attributing all of neural-network history to one paper or treating an “AI winter” as a single worldwide event — the entry says so explicitly.</p>
-        <p>Historical interpretation continues to change as new documents are studied. For a longer treatment, see the sources in Lesson 07 and Lesson 01, and the Stanford Encyclopedia of Philosophy’s entry on artificial intelligence.</p>
+        <p>Historical interpretation continues to change as new documents are studied. For a longer treatment, see the sources in Lesson 01, and the Stanford Encyclopedia of Philosophy’s entry on artificial intelligence.</p>
       </div>
     </div>
   `;

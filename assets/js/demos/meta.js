@@ -2,17 +2,17 @@ const raw = String.raw;
 
 // Metadata shared by lesson embeds, the Interactive Laboratory and Teaching Mode.
 export const DEMO_META = {
-  'timeline-early': {
-    title: 'The Early Timeline',
-    tag: 'History explorer',
-    intro: 'Click any milestone to reveal its background, key people and scientific significance.',
-    note: 'Four early milestones, 1943–1958. The full 25-event timeline is available in the AI Timeline section.',
-  },
   'timeline-modern': {
-    title: 'The History of Modern AI',
+    title: 'The Full Timeline',
     tag: 'History explorer',
     intro: 'Filter by era and expand any event to connect discoveries to the people and ideas around them.',
     note: 'Each entry separates documented events from historical interpretation.',
+  },
+  gridworld: {
+    title: 'The Learning Agent',
+    tag: 'Reinforcement learning demo',
+    intro: 'Train a Q-learning agent in a small grid world and watch its policy arrows and state values improve with experience.',
+    note: 'A tabular Q-learning agent with deterministic transitions and ε-greedy exploration. Every value updates live from the Q-learning rule. The highlighted trail is a separate greedy evaluation run that is not used for learning.',
   },
   'coordinate-plane': {
     title: 'The Coordinate Plane',

@@ -18,8 +18,8 @@ export const CATEGORIES = [
     title: 'History of Artificial Intelligence',
     shortTitle: 'History of AI',
     description:
-      'From Turing’s question and the Dartmouth workshop to the AI winters, expert systems and the deep learning breakthrough.',
-    lessonIds: [1, 7],
+      'From Turing’s question and the Dartmouth workshop to the AI winters, expert systems, deep learning and the rise of generative AI.',
+    lessonIds: [1],
     accent: 'blue',
   },
   {
@@ -58,8 +58,8 @@ export const CATEGORIES = [
     title: 'Modern Artificial Intelligence',
     shortTitle: 'Modern AI',
     description:
-      'Tokenisation, embeddings, self-attention, Transformers and how large language models are trained.',
-    lessonIds: [8],
+      'Reinforcement learning, tokenisation, embeddings, self-attention, Transformers and how large language models are trained.',
+    lessonIds: [7, 8],
     accent: 'purple',
   },
   {

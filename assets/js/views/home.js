@@ -103,7 +103,7 @@ export function renderHome(app) {
           </div>
           <div class="intro-grid__right">
             <p>Artificial Intelligence is one of the most influential technological developments in modern history. But behind every intelligent system lies a combination of <strong>mathematics</strong>, <strong>algorithms</strong>, <strong>data</strong> and <strong>scientific research</strong>.</p>
-            <p>This course explores those foundations, from the earliest theories of machine intelligence to modern deep learning and large language models. You will learn how a line is fitted to data, how a machine lowers its error, how an artificial neuron computes, how networks learn from their mistakes and how Transformers decide which words matter to which.</p>
+            <p>This course explores those foundations, from the earliest theories of machine intelligence to modern deep learning and large language models. You will learn how a line is fitted to data, how a machine lowers its error, how an artificial neuron computes, how networks learn from their mistakes, how an agent learns from rewards and how Transformers decide which words matter to which.</p>
             <p>Just as importantly, you will learn what AI cannot yet do, where it fails and why those failures matter. Each lesson combines clear explanations, worked mathematics, historical context and interactive experiments that run live in your browser.</p>
             <div class="intro-quote">
               <p>“The objective is not to learn how to use AI. It is to understand how AI works, why it works, and how mathematics made it possible.”</p>
