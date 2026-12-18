@@ -93,6 +93,13 @@ export default {
     {
       id: 'best-fit-line',
       title: 'The Best-Fit Line',
+      image: {
+        src: 'assets/images/linear-regression.png',
+        alt: 'Scatter plot of blue data points with a red straight line fitted through them.',
+        caption: 'A cloud of data points and the straight line that best fits them.',
+        credit: 'Sewaqu · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Linear_regression.svg',
+      },
       teach: [
         'A linear model predicts ŷ = wx + b, where w is the gradient and b is the intercept.',
         'w controls how much the prediction changes when x increases by 1; b is the prediction when x = 0.',

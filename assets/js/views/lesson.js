@@ -7,6 +7,23 @@ import { knowledgeCheckHTML, mountKnowledgeCheck } from '../components/knowledge
 import { isLessonComplete, toggleLessonComplete } from '../progress.js';
 import { $, $$, pad2, renderMath, escapeHTML } from '../utils.js';
 
+function lessonFigureHTML(image) {
+  const creditParts = [];
+  if (image.credit) creditParts.push(escapeHTML(image.credit));
+  if (image.creditUrl) creditParts.push(`<a href="${escapeHTML(image.creditUrl)}" target="_blank" rel="noopener noreferrer">source</a>`);
+  if (image.licenseUrl) creditParts.push(`<a href="${escapeHTML(image.licenseUrl)}" target="_blank" rel="noopener noreferrer">license</a>`);
+  return `
+    <figure class="lesson-figure">
+      <a class="lesson-figure__link" href="${escapeHTML(image.src)}" target="_blank" rel="noopener" title="Open the full image">
+        <img src="${escapeHTML(image.src)}" alt="${escapeHTML(image.alt || '')}" loading="lazy" decoding="async">
+      </a>
+      <figcaption>
+        <span class="lesson-figure__caption">${escapeHTML(image.caption || image.alt || '')}</span>
+        ${creditParts.length ? `<span class="lesson-figure__credit">${creditParts.join(' · ')}</span>` : ''}
+      </figcaption>
+    </figure>`;
+}
+
 function demoCardHTML(lab) {
   const meta = DEMO_META[lab];
   if (!meta) return '';
@@ -150,6 +167,7 @@ export function renderLesson(app, params, query) {
               <h2>${escapeHTML(section.title)}</h2>
             </div>
             <div class="rich-text">${section.body}</div>
+            ${section.image ? lessonFigureHTML(section.image) : ''}
             ${demoLab && lesson.demo.section === section.id ? demoCardHTML(demoLab) : ''}
           </section>`).join('')}
 

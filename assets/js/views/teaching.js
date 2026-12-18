@@ -21,6 +21,7 @@ function buildSlides(lesson) {
       title: section.title,
       teach: section.teach,
       formula: section.formula || null,
+      image: section.image || null,
       demo: lesson.demo && lesson.demo.section === section.id ? lesson.demo.lab : null,
     });
   });
@@ -46,9 +47,48 @@ function slideTitle(slide, lesson) {
 
 function slideTypeLabel(slide) {
   if (slide.type === 'overview') return 'Overview';
-  if (slide.type === 'section') return slide.demo ? 'Demo' : 'Concept';
+  if (slide.type === 'section') {
+    if (slide.demo) return 'Demo';
+    if (slide.image) return 'Visual';
+    return 'Concept';
+  }
   if (slide.type === 'quiz') return 'Quiz';
   return 'Summary';
+}
+
+function figureCreditHTML(image) {
+  const parts = [];
+  if (image.credit) parts.push(escapeHTML(image.credit));
+  if (image.creditUrl) parts.push(`<a href="${escapeHTML(image.creditUrl)}" target="_blank" rel="noopener noreferrer">source</a>`);
+  if (image.licenseUrl) parts.push(`<a href="${escapeHTML(image.licenseUrl)}" target="_blank" rel="noopener noreferrer">license</a>`);
+  return parts.join(' · ');
+}
+
+function figureHTML(image, { zoomable = false } = {}) {
+  const caption = escapeHTML(image.caption || image.alt || '');
+  const credit = figureCreditHTML(image);
+  const imageTag = `<img src="${escapeHTML(image.src)}" alt="${escapeHTML(image.alt || '')}" loading="lazy" decoding="async">`;
+  if (zoomable) {
+    return `
+      <figure class="teach-figure">
+        <button type="button" class="teach-figure__button" data-action="zoom-image" aria-label="Enlarge image: ${escapeHTML(image.caption || image.alt || '')}">
+          ${imageTag}
+          <span class="teach-figure__zoom-hint">${icon('maximize', 13)} Click to enlarge</span>
+        </button>
+        <figcaption>
+          <span class="teach-figure__caption">${caption}</span>
+          ${credit ? `<span class="teach-figure__credit">${credit}</span>` : ''}
+        </figcaption>
+      </figure>`;
+  }
+  return `
+    <figure class="teach-figure">
+      <div class="teach-figure__frame">${imageTag}</div>
+      <figcaption>
+        <span class="teach-figure__caption">${caption}</span>
+        ${credit ? `<span class="teach-figure__credit">${credit}</span>` : ''}
+      </figcaption>
+    </figure>`;
 }
 
 function slideHTML(slide, lesson, state, category) {
@@ -84,30 +124,38 @@ function slideHTML(slide, lesson, state, category) {
   if (slide.type === 'section') {
     const meta = slide.demo ? DEMO_META[slide.demo] : null;
     const hasDemo = Boolean(slide.demo && meta);
+    const hasImage = Boolean(slide.image);
+    const useMediaLayout = hasImage && !hasDemo;
     const formulaHtml = slide.formula
       ? `<div class="teach-formula">
            <div class="teach-formula__label">${escapeHTML(slide.formula.caption || 'Key formula')}</div>
            \\[${slide.formula.tex}\\]
          </div>`
       : '';
+    const rightPanel = hasDemo
+      ? `
+            <div class="teach-demo light-scope">
+              <div class="teach-demo__label">${icon('flask', 15)} Interactive · ${escapeHTML(meta.title)}</div>
+              <div class="teach-demo__mount" data-teach-demo="${slide.demo}"></div>
+            </div>`
+      : useMediaLayout
+        ? figureHTML(slide.image, { zoomable: true })
+        : '';
     return `
-      <article class="teach-slide teach-slide--section${hasDemo ? ' teach-slide--demo' : ''}">
+      <article class="teach-slide teach-slide--section${hasDemo ? ' teach-slide--demo' : ''}${useMediaLayout ? ' teach-slide--media' : ''}">
         <div class="teach-slide__head">
           <div class="teach-kicker">Section ${pad2(slide.number)} of ${pad2(slide.totalSections)}</div>
           <h2 class="teach-heading">${escapeHTML(slide.title)}</h2>
         </div>
-        <div class="teach-layout${hasDemo ? ' teach-layout--demo' : ''}${hasDemo ? ` teach-layout--${slide.demo}` : ''}">
+        <div class="teach-layout${hasDemo ? ' teach-layout--demo' : ''}${useMediaLayout ? ' teach-layout--media' : ''}${hasDemo ? ` teach-layout--${slide.demo}` : ''}">
           <div class="teach-content">
             <ul class="teach-points">
               ${slide.teach.map((point) => `<li><span class="teach-points__marker" aria-hidden="true"></span><span>${escapeHTML(point)}</span></li>`).join('')}
             </ul>
             ${formulaHtml}
+            ${hasImage && hasDemo ? figureHTML(slide.image, { zoomable: true }) : ''}
           </div>
-          ${hasDemo ? `
-            <div class="teach-demo light-scope">
-              <div class="teach-demo__label">${icon('flask', 15)} Interactive · ${escapeHTML(meta.title)}</div>
-              <div class="teach-demo__mount" data-teach-demo="${slide.demo}"></div>
-            </div>` : ''}
+          ${rightPanel}
         </div>
       </article>`;
   }
@@ -115,30 +163,35 @@ function slideHTML(slide, lesson, state, category) {
   if (slide.type === 'quiz') {
     const item = slide.question;
     const revealed = state.currentRevealed;
+    const picked = state.selectedOption;
+    const pickedWrong = revealed && picked !== null && picked !== item.answer;
     return `
       <article class="teach-slide teach-slide--quiz">
         <div class="teach-slide__head">
           <div class="teach-kicker">Knowledge check · Question ${slide.qIndex + 1} of ${slide.totalQuestions}</div>
           <h2 class="teach-heading teach-heading--quiz">${escapeHTML(item.question)}</h2>
         </div>
-        <div class="teach-quiz-options" role="group" aria-label="Answer choices">
+        <div class="teach-quiz-options" role="group" aria-label="Answer choices. Click an option to vote, then reveal the answer.">
           ${item.options.map((option, index) => {
             const correct = revealed && index === item.answer;
-            return `<div class="teach-quiz-option${correct ? ' is-correct' : ''}">
+            const selected = picked === index;
+            const wrong = revealed && selected && !correct;
+            return `<button type="button" class="teach-quiz-option${correct ? ' is-correct' : ''}${selected ? ' is-selected' : ''}${wrong ? ' is-wrong' : ''}" data-quiz-option="${index}" aria-pressed="${selected ? 'true' : 'false'}">
               <span class="teach-quiz-option__letter">${LETTERS[index]}</span>
               <span class="teach-quiz-option__text">${escapeHTML(option)}</span>
               ${correct ? `<span class="teach-quiz-option__tick">${icon('check', 24)}</span>` : ''}
-            </div>`;
+              ${wrong ? `<span class="teach-quiz-option__tick teach-quiz-option__tick--wrong">${icon('x', 24)}</span>` : ''}
+            </button>`;
           }).join('')}
         </div>
         <div class="teach-quiz-actions">
           ${revealed
-            ? `<div class="teach-quiz-feedback">
-                 <div class="teach-quiz-feedback__title">${icon('check', 20)} Correct answer: ${LETTERS[item.answer]}</div>
+            ? `<div class="teach-quiz-feedback${pickedWrong ? ' teach-quiz-feedback--wrong' : ''}">
+                 <div class="teach-quiz-feedback__title">${icon(pickedWrong ? 'x' : 'check', 20)} ${pickedWrong ? `Not quite — the correct answer is ${LETTERS[item.answer]}` : (picked === item.answer ? `Correct — you chose ${LETTERS[item.answer]}` : `Correct answer: ${LETTERS[item.answer]}`)}</div>
                  <p>${escapeHTML(item.explanation)}</p>
                </div>`
             : `<button type="button" class="btn btn--teal btn--lg" data-action="reveal">${icon('eye', 19)} Reveal answer</button>
-               <p class="teach-quiz-hint">Ask students to commit to an answer first. Reveal with the button, or press <kbd>R</kbd>.</p>`}
+               <p class="teach-quiz-hint">Click an option to cast a class vote, then reveal the answer with the button or <kbd>R</kbd>.</p>`}
         </div>
       </article>`;
   }
@@ -181,8 +234,10 @@ export function renderTeaching(app, params, query) {
   const state = {
     index: initialIndex,
     currentRevealed: false,
+    selectedOption: null,
     autoRevealAnswers: false,
     teacherOpen: false,
+    lightboxOpen: false,
     lastFocus: null,
   };
 
@@ -223,6 +278,7 @@ export function renderTeaching(app, params, query) {
         <button type="button" class="teach-nav-btn teach-nav-btn--next" data-action="next"><span>Next</span>${icon('arrowRight', 20)}</button>
       </footer>
 
+      <div class="teach-lightbox" data-role="lightbox" hidden></div>
       <div class="teacher-overlay" data-role="teacher-overlay" hidden></div>
       <aside class="teacher-panel" data-role="teacher-panel" role="dialog" aria-modal="true" aria-labelledby="teacher-panel-title" hidden>
         <div class="teacher-panel__head">
@@ -278,6 +334,7 @@ export function renderTeaching(app, params, query) {
   const bottombar = $('.teach-bottombar', shell);
   const overlay = $('[data-role="teacher-overlay"]', shell);
   const panel = $('[data-role="teacher-panel"]', shell);
+  const lightbox = $('[data-role="lightbox"]', shell);
   const slideLabelEl = $('[data-role="slide-label"]', shell);
   const progressTitleEl = $('[data-role="progress-title"]', shell);
   const progressFillEl = $('[data-role="progress-fill"]', shell);
@@ -337,7 +394,42 @@ export function renderTeaching(app, params, query) {
     if (fsLabel) fsLabel.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
   }
 
+  function openLightbox() {
+    const slide = currentSlide();
+    if (slide.type !== 'section' || !slide.image) return;
+    const image = slide.image;
+    const credit = figureCreditHTML(image);
+    lightbox.innerHTML = `
+      <div class="teach-lightbox__backdrop" data-action="close-lightbox"></div>
+      <div class="teach-lightbox__panel" role="dialog" aria-modal="true" aria-label="Enlarged image">
+        <button type="button" class="teach-lightbox__close" data-action="close-lightbox" aria-label="Close enlarged image">${icon('x', 22)}</button>
+        <img src="${escapeHTML(image.src)}" alt="${escapeHTML(image.alt || '')}" decoding="async">
+        <div class="teach-lightbox__caption">
+          <strong>${escapeHTML(image.caption || image.alt || '')}</strong>
+          ${credit ? `<span>${credit}</span>` : ''}
+        </div>
+      </div>`;
+    lightbox.hidden = false;
+    state.lightboxOpen = true;
+    shell.classList.add('lightbox-open');
+    const closeButton = $('[data-action="close-lightbox"]', lightbox);
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeLightbox({ restoreFocus = true } = {}) {
+    if (!state.lightboxOpen) return;
+    state.lightboxOpen = false;
+    lightbox.hidden = true;
+    lightbox.innerHTML = '';
+    shell.classList.remove('lightbox-open');
+    if (restoreFocus) {
+      const zoomButton = $('[data-action="zoom-image"]', stage);
+      if (zoomButton) zoomButton.focus();
+    }
+  }
+
   function renderSlide() {
+    if (state.lightboxOpen) closeLightbox({ restoreFocus: false });
     // Mount/cleanup demos cleanly between slides.
     try { demoCleanup(); } catch (error) { console.warn(error); }
     demoCleanup = () => {};
@@ -378,6 +470,7 @@ export function renderTeaching(app, params, query) {
     state.index = nextIndex;
     if (!keepReveal) {
       state.currentRevealed = slides[nextIndex].type === 'quiz' ? state.autoRevealAnswers : false;
+      state.selectedOption = null;
     }
     renderSlide();
   }
@@ -470,6 +563,14 @@ export function renderTeaching(app, params, query) {
 
   // Event delegation for controls inside the teaching shell.
   const handleShellClick = (event) => {
+    const quizOption = event.target.closest('[data-quiz-option]');
+    if (quizOption && currentSlide().type === 'quiz') {
+      state.selectedOption = Number(quizOption.dataset.quizOption);
+      renderSlide();
+      const newOption = stage.querySelector(`[data-quiz-option="${state.selectedOption}"]`);
+      if (newOption) newOption.focus();
+      return;
+    }
     const actionEl = event.target.closest('[data-action]');
     if (actionEl) {
       const action = actionEl.dataset.action;
@@ -480,6 +581,8 @@ export function renderTeaching(app, params, query) {
       else if (action === 'fullscreen') toggleFullscreen();
       else if (action === 'reveal') revealCurrentQuiz();
       else if (action === 'toggle-auto-reveal') toggleAutoReveal();
+      else if (action === 'zoom-image') openLightbox();
+      else if (action === 'close-lightbox') closeLightbox();
       return;
     }
     const slideLink = event.target.closest('[data-slide-index]');
@@ -489,6 +592,7 @@ export function renderTeaching(app, params, query) {
       closeTeacher({ restoreFocus: false });
       state.index = targetIndex;
       state.currentRevealed = slides[targetIndex].type === 'quiz' ? state.autoRevealAnswers : false;
+      state.selectedOption = null;
       renderSlide();
       if (restoreTo && document.contains(restoreTo)) restoreTo.focus();
     }
@@ -497,6 +601,15 @@ export function renderTeaching(app, params, query) {
 
   const handleKeydown = (event) => {
     if (event.defaultPrevented) return;
+
+    // Image lightbox takes priority while open.
+    if (state.lightboxOpen) {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        closeLightbox();
+      }
+      return;
+    }
 
     // Focus trap while the teacher panel is open.
     if (state.teacherOpen) {
@@ -561,6 +674,7 @@ export function renderTeaching(app, params, query) {
 
   // Initial slide.
   state.currentRevealed = slides[state.index].type === 'quiz' ? state.autoRevealAnswers : false;
+  state.selectedOption = null;
   syncFullscreenUI();
   renderSlide();
 

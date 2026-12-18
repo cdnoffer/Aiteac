@@ -257,6 +257,14 @@ export default {
     {
       id: 'deep-rl',
       title: 'Deep Reinforcement Learning: From Atari to AlphaGo',
+      image: {
+        src: 'assets/images/alphago-game4.jpg',
+        alt: 'Go board record of Game 4 between Lee Sedol and AlphaGo, with numbered stones and Lee Sedol’s move 78 marked.',
+        caption: 'Game 4 of the 2016 AlphaGo versus Lee Sedol match. AlphaGo combined deep networks with search and reinforcement learning.',
+        credit: 'Wesalius · CC BY-SA 4.0',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Lee_Sedol_(B)_vs_AlphaGo_(W)_-_Game_4_-_BW.jpg',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
       teach: [
         'A Q-table works only when there are few states and actions; images, robot sensors and continuous controls have far too many.',
         'Deep reinforcement learning replaces the table with a neural network that approximates Q(s,a) or a policy directly.',

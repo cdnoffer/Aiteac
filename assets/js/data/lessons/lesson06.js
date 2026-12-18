@@ -21,6 +21,13 @@ export default {
     {
       id: 'what-is-neural-network',
       title: 'What Is a Neural Network?',
+      image: {
+        src: 'assets/images/neural-network-example.png',
+        alt: 'Diagram of a simple neural network with an input layer, a hidden layer and an output layer.',
+        caption: 'A simple feed-forward network: input layer, hidden layer and output layer.',
+        credit: 'User:Wiso · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Neural_network_example.svg',
+      },
       teach: [
         'A neural network is a stack of layers of artificial neurons. Each layer transforms the previous layer’s output.',
         'The input layer holds the raw features. Hidden layers build intermediate representations. The output layer produces the prediction.',

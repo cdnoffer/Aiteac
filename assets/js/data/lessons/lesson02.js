@@ -100,6 +100,13 @@ export default {
     {
       id: 'coordinates-lines',
       title: 'Coordinates and Linear Equations',
+      image: {
+        src: 'assets/images/cartesian-coordinate-system.png',
+        alt: 'Cartesian coordinate plane with labelled points, including (−3, 1), (2, 3) and (−1.5, −2.5).',
+        caption: 'Every point in the plane is named by an ordered pair of coordinates (x, y).',
+        credit: 'K. Bolino · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Cartesian-coordinate-system.svg',
+      },
       teach: [
         'A coordinate plane locates points using (x, y): x is horizontal, y is vertical.',
         'The equation y = mx + c describes a straight line. m is the gradient (steepness); c is the y-intercept.',

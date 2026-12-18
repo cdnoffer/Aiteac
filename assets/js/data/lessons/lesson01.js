@@ -95,6 +95,13 @@ export default {
     {
       id: 'alan-turing',
       title: 'Alan Turing and the Imitation Game',
+      image: {
+        src: 'assets/images/alan-turing.jpg',
+        alt: 'Black-and-white portrait photograph of Alan Turing in a suit and tie, 1951.',
+        caption: 'Alan Turing in 1951, two years after his paper on machine intelligence.',
+        credit: 'Elliott & Fry · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg',
+      },
       teach: [
         'Alan Turing (1912–1954) helped found computer science, worked on codebreaking at Bletchley Park and asked how machines could learn.',
         'His 1950 paper replaced “Can machines think?” with the imitation game, now called the Turing Test.',
@@ -155,6 +162,13 @@ export default {
     {
       id: 'dartmouth-and-symbolic-ai',
       title: 'Dartmouth 1956 and the Age of Symbolic AI',
+      image: {
+        src: 'assets/images/eniac.jpg',
+        alt: 'Two operators working at ENIAC, an early room-sized electronic computer.',
+        caption: 'ENIAC, one of the first general-purpose electronic computers, at the Aberdeen Proving Ground.',
+        credit: 'U.S. Army · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Eniac_Aberdeen.jpg',
+      },
       teach: [
         'The 1955 proposal by McCarthy, Minsky, Rochester and Shannon named the field “artificial intelligence”.',
         'The summer 1956 workshop at Dartmouth brought key researchers together and is treated as AI’s founding event.',

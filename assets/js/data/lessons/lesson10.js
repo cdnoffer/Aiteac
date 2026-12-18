@@ -45,6 +45,13 @@ export default {
     {
       id: 'ai-for-science',
       title: 'AI as a Scientific Instrument',
+      image: {
+        src: 'assets/images/alphafold-protein.png',
+        alt: 'Ribbon model of a protein structure predicted by AlphaFold, mostly blue with a small orange region.',
+        caption: 'A protein structure predicted by AlphaFold. Predictions like this must still be checked experimentally.',
+        credit: 'AlphaFold · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png',
+      },
       teach: [
         'AI is becoming a tool for scientific discovery: finding patterns in data, predicting structures and guiding experiments.',
         'AlphaFold predicted protein structures with high accuracy and received the 2024 Nobel Prize in Chemistry (with protein design work by David Baker).',

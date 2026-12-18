@@ -21,6 +21,13 @@ export default {
     {
       id: 'biological-inspiration',
       title: 'Biological Neurons and the Inspiration for AI',
+      image: {
+        src: 'assets/images/neuron-diagram.png',
+        alt: 'Labelled diagram of a biological neuron showing dendrites, cell body, axon and synapses.',
+        caption: 'A biological neuron. Artificial neurons borrow the vocabulary of inputs, connections and firing — but simplify heavily.',
+        credit: 'LadyofHats · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg',
+      },
       teach: [
         'A biological neuron receives signals through dendrites, combines them in the cell body and sends an output along its axon.',
         'The artificial neuron borrows the big idea: combine many inputs, and fire if the total is strong enough.',

@@ -167,6 +167,13 @@ export default {
     {
       id: 'gradient-descent',
       title: 'Gradient Descent: Walking Downhill',
+      image: {
+        src: 'assets/images/gradient-descent.png',
+        alt: 'Contour plot with arrows following gradient descent steps into the centre of nested rings.',
+        caption: 'On a contour map, each gradient descent step moves downhill, across the contour lines.',
+        credit: 'Zerodamage (based on Olegalexandrov) · Public domain',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Gradient_descent.svg',
+      },
       teach: [
         'The update rule is w_new = w_old − α J′(w_old).',
         'α is the learning rate: it controls how large each step is.',

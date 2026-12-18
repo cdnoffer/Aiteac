@@ -237,6 +237,14 @@ export default {
     {
       id: 'explainability-reliability',
       title: 'Explainability and Reliability',
+      image: {
+        src: 'assets/images/waymo-self-driving-car.jpg',
+        alt: 'A white Waymo self-driving car with roof-mounted sensors driving along a city street.',
+        caption: 'A self-driving car must perceive, predict and act in real time. High-stakes systems need robust testing and human accountability.',
+        credit: 'Daniel Ramirez · CC BY 2.0',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car._(52194843144).jpg',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+      },
       teach: [
         'Simple models such as linear regression are easy to interpret; deep networks with billions of parameters are not.',
         'Attention maps and feature-importance scores can be useful, but they are not a complete explanation of a model’s reasoning.',

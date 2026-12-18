@@ -212,6 +212,14 @@ export default {
     {
       id: 'transformer-architecture',
       title: 'Inside the Transformer',
+      image: {
+        src: 'assets/images/transformer-architecture.png',
+        alt: 'Diagram of the Transformer architecture showing stacked encoder and decoder blocks with attention and feed-forward layers.',
+        caption: 'The original Transformer architecture, with an encoder stack on the left and a decoder stack on the right.',
+        credit: 'dvgodoy · CC BY 4.0',
+        creditUrl: 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      },
       teach: [
         'A Transformer block combines multi-head self-attention, a position-wise feed-forward network, residual connections and layer normalisation.',
         'The original 2017 Transformer had an encoder and a decoder for translation; most modern LLMs use a decoder-only stack.',
