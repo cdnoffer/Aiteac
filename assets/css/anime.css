@@ -3693,3 +3693,61 @@ button.related-chip:hover {
     box-shadow: 2px 2px 0 #a9c9ff;
   }
 }
+
+/* Lesson figures (Reading Mode) */
+
+.lesson-figure {
+  margin: 26px 0 10px;
+  padding: 14px 14px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.lesson-figure__link {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f7fbff;
+  cursor: zoom-in;
+}
+
+.lesson-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.lesson-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 4px 2px;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.lesson-figure__caption {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lesson-figure__credit {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.lesson-figure__credit a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

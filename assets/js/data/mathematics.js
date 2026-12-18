@@ -679,97 +679,156 @@ export const FORMULA_CARDS = [
   {
     id: 'linear-model',
     title: 'Linear model',
+    about:
+      'Describes a straight-line relationship: it predicts an output by multiplying an input by a weight and adding a bias. It is the starting point of linear regression.',
     tex: raw`\hat{y} = wx + b`,
-    symbols: 'ŷ = prediction; x = input; w = weight (gradient); b = bias (intercept).',
+    symbols:
+      'ŷ = predicted output; x = input; w = weight (gradient or slope); b = bias (intercept).',
     example: 'If w = 2 and b = 1, then x = 4 gives ŷ = 2(4) + 1 = 9.',
     lesson: 3,
   },
   {
     id: 'mse',
     title: 'Mean squared error',
+    about:
+      'Measures how far a model’s predictions are from the true values, on average. Squaring makes every error positive and penalises large mistakes more heavily.',
     tex: raw`\mathrm{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2`,
-    symbols: 'n = number of examples; yᵢ = true value; ŷᵢ = prediction.',
+    symbols:
+      'MSE = mean squared error; n = number of examples; yᵢ = true value of example i; ŷᵢ = predicted value of example i; Σ = sum over i = 1 to n; squaring makes every error positive; dividing by n averages them.',
     example: 'Errors 1 and −2 give MSE = (1² + (−2)²)/2 = 2.5.',
     lesson: 3,
   },
   {
     id: 'derivative-definition',
     title: 'Derivative as a limit',
+    about:
+      'Defines the derivative as the slope of a curve at a single point, by taking the limit of average slopes over ever-smaller intervals.',
     tex: raw`f'(x) = \lim_{h \to 0}\frac{f(x+h)-f(x)}{h}`,
-    symbols: 'f′(x) = slope at x; h = tiny change in the input.',
+    symbols:
+      'f′(x) = derivative (slope) at x; df/dx = the same slope written as a ratio of changes; f = the function; x = input; h = a small change in the input; lim h→0 = the value approached as h gets arbitrarily close to 0.',
     example: 'For f(x) = x², the difference quotient simplifies to 2x + h, which tends to 2x.',
     lesson: 4,
   },
   {
     id: 'gradient-descent-update',
     title: 'Gradient descent update',
+    about:
+      'The update rule that moves parameters a small step in the direction that lowers the loss. Repeating it is how many machine-learning models are trained.',
     tex: raw`\theta_{\text{new}} = \theta_{\text{old}} - \alpha\nabla J(\theta_{\text{old}})`,
-    symbols: 'θ = parameter(s); α = learning rate; ∇J = gradient of the loss.',
+    symbols:
+      'θ = parameter(s); θ_new = updated value; θ_old = current value; α = learning rate (step size); J(θ) = loss function; ∇J = gradient of the loss (direction of steepest increase); the minus sign means move opposite to the gradient.',
     example: 'If θ = 1, α = 0.1 and J′(1) = 4, then θ_new = 1 − 0.1(4) = 0.6.',
     lesson: 4,
   },
   {
     id: 'neuron',
     title: 'Artificial neuron',
+    about:
+      'Computes the output of one artificial neuron: a weighted sum of its inputs plus a bias, passed through an activation function.',
     tex: raw`z = \sum_{i=1}^{d} w_i x_i + b, \qquad y = f(z)`,
-    symbols: 'xᵢ = inputs; wᵢ = weights; b = bias; z = weighted sum; f = activation function.',
+    symbols:
+      'xᵢ = input i; wᵢ = weight of input i; b = bias (shifts the sum); z = weighted sum Σwᵢxᵢ + b; f = activation function; y = output f(z); d = number of inputs; Σ = sum from i = 1 to d.',
     example: 'x = [1, 2], w = [0.5, −1], b = 0.2 gives z = 0.5 − 2 + 0.2 = −1.3.',
     lesson: 5,
   },
   {
     id: 'sigmoid',
     title: 'Sigmoid activation',
+    about:
+      'Squashes any real number into a smooth value between 0 and 1, often used to turn a score into a probability.',
     tex: raw`\sigma(z) = \frac{1}{1+e^{-z}}`,
-    symbols: 'z = weighted sum; e ≈ 2.718; output lies strictly between 0 and 1.',
+    symbols:
+      'σ(z) = sigmoid output; z = weighted sum (any real number); e ≈ 2.718 (Euler’s number); the output always lies strictly between 0 and 1.',
     example: 'σ(0) = 1/(1+1) = 0.5; σ(2) ≈ 0.881.',
     lesson: 5,
   },
   {
     id: 'relu',
     title: 'ReLU activation',
+    about:
+      'A simple activation function that keeps positive values unchanged and replaces negative values with zero.',
     tex: raw`f(z) = \max(0, z)`,
-    symbols: 'z = weighted sum; negative values become 0, positive values pass through.',
+    symbols:
+      'f(z) = output; z = weighted sum; max(0, z) = take the larger of 0 and z, so negative values become 0 and positive values pass through unchanged.',
     example: 'f(−3) = 0; f(0) = 0; f(2.5) = 2.5.',
     lesson: 5,
   },
   {
     id: 'layer-forward',
     title: 'Neural-network layer',
+    about:
+      'Shows how one layer of a neural network transforms an input vector into an output vector using a matrix of weights, a bias vector and an activation function.',
     tex: raw`\mathbf{a} = f(W\mathbf{x} + \mathbf{b})`,
-    symbols: 'x = input vector; W = weight matrix; b = bias vector; f = activation; a = output vector.',
+    symbols:
+      'a = output (activation) vector of the layer; f = activation function applied element by element; W = weight matrix (one row per output neuron); x = input vector; b = bias vector; Wx + b = weighted sums before activation.',
     example: 'If W = [[2, 0], [0, 3]], x = [1, 2], b = [0, 1], then Wx + b = [2, 7].',
     lesson: 6,
   },
   {
     id: 'softmax',
     title: 'Softmax',
+    about:
+      'Turns a list of raw scores into probabilities that are all positive and add up to 1. It is used to choose the next token or class.',
     tex: raw`\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{n} e^{z_j}}`,
-    symbols: 'z = vector of scores; each output is positive and all outputs sum to 1.',
+    symbols:
+      'z = vector of raw scores; zᵢ = score for class i; e^{zᵢ} = exponential of score i (always positive); n = number of classes; Σ = sum over j = 1 to n; the output is the probability of class i, and all outputs sum to 1.',
     example: 'Scores [1, 2] give [e/(e+e²), e²/(e+e²)] ≈ [0.269, 0.731].',
     lesson: 8,
   },
   {
     id: 'attention',
     title: 'Scaled dot-product attention',
+    about:
+      'The scaled dot-product attention formula: compares each query with every key, scales the scores, converts them to weights with softmax and takes a weighted sum of the values.',
     tex: raw`\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V`,
-    symbols: 'Q = queries; K = keys; V = values; dₖ = key-vector dimension; Kᵀ = transpose of K.',
+    symbols:
+      'Q = matrix of queries; K = matrix of keys; V = matrix of values; Kᵀ = transpose of K (its rows become columns); dₖ = dimension of each key vector; √dₖ = scaling factor that keeps scores from becoming too large; softmax = turns each row of scores into weights that sum to 1.',
     example: 'Two tokens with scaled score 1 each receive weights softmax([1, 1]) = [0.5, 0.5].',
     lesson: 8,
   },
   {
     id: 'conditional-probability',
     title: 'Conditional probability',
+    about:
+      'Gives the probability of event A when we already know that event B has happened, by restricting attention to the cases inside B.',
     tex: raw`P(A \mid B) = \frac{P(A \cap B)}{P(B)}`,
-    symbols: 'P(A | B) = probability of A given B; A ∩ B = both occur; P(B) > 0.',
+    symbols:
+      'P(A | B) = probability of A given that B has occurred; A ∩ B = event that both A and B occur; P(A ∩ B) = probability of both; P(B) = probability of B; P(B) > 0 is required because we cannot condition on an impossible event.',
     example: '13 hearts among 26 red cards gives P(heart | red) = 13/26 = 0.5.',
     lesson: 8,
   },
   {
     id: 'chain-rule',
     title: 'Chain rule',
+    about:
+      'Tells us how to differentiate a function built from other functions: multiply the rates of change along the chain. It is the mathematical basis of backpropagation.',
     tex: raw`\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}`,
-    symbols: 'y depends on u; u depends on x. Multiply the two rates of change.',
+    symbols:
+      'dy/dx = derivative of y with respect to x; dy/du = derivative of y with respect to the intermediate variable u; du/dx = derivative of u with respect to x; u = inner function that links y to x.',
     example: 'y = (3x + 1)²: dy/du = 2u, du/dx = 3, so dy/dx = 6(3x + 1).',
     lesson: 6,
+  },
+  {
+    id: 'discounted-return',
+    title: 'Discounted return',
+    about:
+      'Measures the total reward an agent expects to collect from step t onward, weighting sooner rewards more heavily than distant ones.',
+    tex: raw`G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k+1}`,
+    symbols:
+      'G_t = return starting at step t; r_{t+k+1} = reward received k + 1 steps later; γ = discount factor between 0 and 1 (smaller values care less about the future); k = number of steps into the future; Σ = sum over all future steps.',
+    example: 'Rewards +2, +4 and +6 with γ = 0.5 give G = 2 + 0.5(4) + 0.25(6) = 5.5.',
+    lesson: 7,
+  },
+  {
+    id: 'q-learning-update',
+    title: 'Q-learning update',
+    about:
+      'Updates an estimate of how good an action is in a state by moving it toward the reward just received plus the discounted value of the best next action.',
+    tex: raw`Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\big]`,
+    symbols:
+      'Q(s,a) = estimated value of taking action a in state s; s = current state; a = chosen action; s′ = next state; a′ = any possible next action; r = reward just received; α = learning rate; γ = discount factor; max over a′ = value of the best next action; the bracket is the temporal-difference error (target minus current estimate).',
+    example:
+      'Q(s,a) = 1.2, r = 1, γ = 0.9, max Q(s′,a′) = 2.0 and α = 0.1 give target 2.8, error 1.6 and new Q = 1.36.',
+    lesson: 7,
   },
 ];

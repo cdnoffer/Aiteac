@@ -1215,6 +1215,311 @@ body.teaching-mode #app {
   }
 }
 
+/* ---------- Section images in Teaching Mode ---------- */
+
+.teach-layout--media {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.teach-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+
+.teach-figure__button,
+.teach-figure__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #a9c9ff;
+}
+
+.teach-figure__button {
+  cursor: zoom-in;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.teach-figure__button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #8fb8ff;
+}
+
+.teach-figure__button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 #a9c9ff;
+}
+
+.teach-figure__button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.teach-figure img {
+  display: block;
+  width: 100%;
+  max-height: clamp(220px, 46vh, 480px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.teach-figure__zoom-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--pop);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.35;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  pointer-events: none;
+}
+
+.teach-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.teach-figure__caption {
+  color: var(--ink);
+  font-size: clamp(0.86rem, 1.05vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.teach-figure__credit {
+  color: var(--text-2);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.teach-figure__credit a,
+.teach-lightbox__caption a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Interactive quiz voting */
+
+.teach-quiz-option {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.teach-quiz-option:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.teach-quiz-option:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #a9c9ff;
+}
+
+.teach-quiz-option:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.teach-quiz-option.is-selected {
+  background: var(--accent-soft);
+  box-shadow: 4px 4px 0 #8fb8ff;
+}
+
+.teach-quiz-option.is-selected .teach-quiz-option__letter {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.teach-quiz-option.is-correct,
+.teach-quiz-option.is-correct.is-selected {
+  border-color: var(--ink);
+  background: var(--teal-soft);
+  box-shadow: 4px 4px 0 #7edfd2;
+}
+
+.teach-quiz-option.is-wrong {
+  border-color: var(--highlight);
+  background: var(--highlight-soft);
+  box-shadow: 4px 4px 0 #c7b8ff;
+}
+
+.teach-quiz-option.is-wrong .teach-quiz-option__letter {
+  border-color: var(--highlight);
+  background: var(--highlight);
+  color: #ffffff;
+}
+
+.teach-quiz-option.is-correct.is-selected .teach-quiz-option__letter {
+  border-color: var(--ink);
+  background: #5eead4;
+  color: var(--ink);
+}
+
+.teach-quiz-option__tick--wrong {
+  border-color: var(--highlight);
+  background: var(--highlight);
+  color: #ffffff;
+}
+
+.teach-quiz-feedback--wrong {
+  box-shadow: 4px 4px 0 #c7b8ff;
+}
+
+.teach-quiz-feedback--wrong .teach-quiz-feedback__title {
+  color: var(--highlight);
+}
+
+/* Enlarged image lightbox */
+
+.teach-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.teach-lightbox[hidden] {
+  display: none;
+}
+
+.teach-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 37, 84, 0.72);
+}
+
+.teach-lightbox__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(1180px, 94vw);
+  max-height: 92vh;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.teach-lightbox__panel img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.teach-lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--pop);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.teach-lightbox__close:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.teach-lightbox__close:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.teach-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  padding: 0 4px 2px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.teach-lightbox__caption span {
+  color: var(--text-2);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 900px) {
+  .teach-layout--media {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .teach-figure img {
+    max-height: 42vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .teach-lightbox {
+    padding: 16px;
+  }
+
+  .teach-lightbox__close {
+    top: -10px;
+    right: -6px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .teach-figure__zoom-hint {
+    right: 12px;
+    bottom: 12px;
+    font-size: 0.6rem;
+  }
+}
+
 @media print {
   body.teaching-mode {
     overflow: visible;
