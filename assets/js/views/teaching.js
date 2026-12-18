@@ -264,6 +264,10 @@ export function renderTeaching(app, params, query) {
           <div class="teach-progress__bar" role="progressbar" aria-valuemin="1" aria-valuemax="${slides.length}" aria-valuenow="1"><span data-role="progress-fill"></span></div>
         </div>
         <div class="teach-actions">
+          <div class="lang-switch lang-switch--teach" data-no-i18n role="group" aria-label="Language / 语言">
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+          </div>
           <button type="button" class="teach-btn" data-action="teacher" aria-haspopup="dialog" aria-label="Open teacher controls">${icon('users', 18)}<span>Teacher</span></button>
           <a class="teach-btn" href="#/lesson/${lesson.id}" data-role="reading-link" aria-label="Switch to Reading Mode">${icon('bookOpen', 18)}<span>Reading Mode</span></a>
           <button type="button" class="teach-btn teach-btn--icon" data-action="fullscreen" aria-label="Enter full-screen mode" title="Full-screen (F)">${icon('maximize', 18)}<span>Fullscreen</span></button>

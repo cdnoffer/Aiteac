@@ -33,14 +33,16 @@ All asset and link paths are relative, so the site works at a repository subpath
 | **Course** | Learning path, subject-area navigation and ten lesson cards with links to reading, teaching and worksheet views |
 | **Lessons 01–10** | Full reading-mode lessons: objectives, essential question, detailed explanations, formula boxes with symbol tables, worked examples, “Try it” checks, historical context, references and a summary |
 | **Interactive demonstrations** | Linear regression, gradient descent, artificial neuron, neural network, K-nearest neighbours, self-attention, plus coordinate plane, overfitting, a Q-learning grid world, the full historical timeline and a final-activity planner |
-| **Teaching Mode** | Full-screen presentation layout built from the same lesson data, with keyboard navigation, progress indicator, embedded demos, hidden-until-revealed quiz answers, fullscreen support and a Teacher panel |
+| **Teaching Mode** | Full-screen presentation layout built from the same lesson data, with keyboard navigation, progress indicator, embedded interactive demos, real lesson images with click-to-enlarge lightbox, clickable quiz voting with answer feedback, revealed explanations, fullscreen support and a Teacher panel |
 | **Mathematics reference** | 25 topics across algebra, linear algebra, probability & statistics, calculus and optimisation. Every topic has a definition, notation, symbol table, worked example, AI connection and common mistakes, labelled Introductory/Intermediate/Advanced |
-| **Formula cards** | 12 concise formula cards plus a printable formula sheet |
+| **Formula cards** | 14 formula cards plus a printable formula sheet. Each card states what the formula is about, explains every symbol and works through a quick example |
+| **Language switch** | EN ↔ 中文 toggle in the header and Teaching Mode. The interface, lessons, formulas, labs and teaching slides are displayed in Simplified Chinese using a bundled dictionary; the choice is remembered in the browser |
 | **AI Timeline** | 25 expandable milestones from 1943 to 2024 with people, discovery, significance, connection to later work, a “Fact vs interpretation” note and a source link |
 | **Glossary** | 65 searchable terms with definition, simple explanation, notation, related concepts and related lesson/lab |
 | **Printable worksheets** | One worksheet per lesson with working space and an optional teacher answer key on a separate print page |
 | **About** | Course rationale, teacher guide with a ten-session plan, keyboard shortcuts, privacy notes, accuracy statement and credits |
 | **Learning progress** | Optional completion checkmarks stored only in the browser’s `localStorage`; can be reset from Home or About |
+| **Images** | 11 real photographs and diagrams from Wikimedia Commons (public domain or CC BY / BY-SA, credits on each slide and in `assets/images/CREDITS.md`), bundled locally |
 
 ## Teaching Mode controls
 
@@ -56,6 +58,8 @@ Open any lesson from the Course page with the **Teach** button, or choose **Teac
 
 The Teacher panel lets you jump to any slide, open any of the six laboratories directly, switch automatic answer reveal on or off, and switch between Teaching Mode and Reading Mode. When a range slider or select inside a demonstration has focus, the arrow keys adjust that control instead of changing slides; click a heading or the slide background to return to slide navigation.
 
+Interactive extras on Teaching Mode slides: click an image to enlarge it (press `Esc` or click the backdrop to close), and click any answer option on a quiz slide to cast a class vote before revealing the correct answer with `R` or the reveal button.
+
 ## Project structure
 
 ```text
@@ -65,6 +69,7 @@ The Teacher panel lets you jump to any slide, open any of the six laboratories d
 ├── README.md
 ├── assets/
 │   ├── favicon.svg
+│   ├── images/                 # Real Wikimedia Commons photos/diagrams + CREDITS.md
 │   ├── fonts/                  # Inter, M PLUS Rounded 1c + JetBrains Mono (bundled locally)
 │   ├── css/
 │   │   ├── styles.css          # Base tokens, reset, shared components, header/footer
@@ -75,6 +80,8 @@ The Teacher panel lets you jump to any slide, open any of the six laboratories d
 │   └── js/
 │       ├── app.js              # Hash router
 │       ├── chrome.js           # Header and mobile navigation
+│       ├── i18n.js             # EN ↔ 中文 DOM translator, language persistence and toggle
+│       ├── i18n-zh.js          # Bundled English → Simplified Chinese dictionary
 │       ├── icons.js            # Inline SVG icon set
 │       ├── utils.js            # Formatting, math helpers, KaTeX rendering, storage
 │       ├── progress.js         # localStorage lesson completion
@@ -84,7 +91,7 @@ The Teacher panel lets you jump to any slide, open any of the six laboratories d
 │       │   ├── lessons/        # lesson01.js … lesson10.js + index.js (categories, helpers)
 │       │   ├── timeline.js
 │       │   ├── glossary.js
-│       │   └── mathematics.js  # 25 topics + 12 formula cards
+│       │   └── mathematics.js  # 25 topics + 14 formula cards
 │       ├── demos/
 │       │   ├── meta.js         # Titles/descriptions/notes for demos and the six labs
 │       │   ├── index.js        # Demo mount registry
@@ -103,7 +110,7 @@ The Teacher panel lets you jump to any slide, open any of the six laboratories d
 All lesson content lives in `assets/js/data/lessons/lessonNN.js`. Each file exports one object with the same shape:
 
 - `title`, `description`, `duration`, `level`, `objectives`, `essentialQuestion`
-- `sections`: each has `id`, `title`, `teach` (the short bullets used by Teaching Mode), optional `formula` and `body` (the full reading-mode HTML)
+- `sections`: each has `id`, `title`, `teach` (the short bullets used by Teaching Mode), optional `formula`, optional `image` (`src`, `alt`, `caption`, `credit`, `creditUrl`, `licenseUrl`) and `body` (the full reading-mode HTML)
 - `demo`: `{ section, lab }` links a section to a live demonstration
 - `knowledgeCheck`: multiple-choice questions with `options`, `answer` (zero-based index) and `explanation`
 - `summary`, `furtherReading`, `worksheet` (printable tasks and answer key)

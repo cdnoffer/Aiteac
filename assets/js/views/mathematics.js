@@ -79,7 +79,7 @@ function formulaCardHTML(card) {
       </div>
       <div class="formula-card__tex">\\[${card.tex}\\]</div>
       <dl class="formula-card__details">
-        ${card.about ? `<div><dt>About</dt><dd>${escapeHTML(card.about)}</dd></div>` : ''}
+        ${card.about ? `<div><dt>What it is about</dt><dd>${escapeHTML(card.about)}</dd></div>` : ''}
         <div><dt>Symbols</dt><dd>${escapeHTML(card.symbols)}</dd></div>
         <div><dt>Example</dt><dd>${escapeHTML(card.example)}</dd></div>
       </dl>

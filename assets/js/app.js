@@ -1,4 +1,5 @@
 import { initChrome, updateChrome } from './chrome.js';
+import { initI18n, refreshI18n } from './i18n.js';
 import { icon } from './icons.js';
 import { renderHome } from './views/home.js';
 import { renderCourse } from './views/course.js';
@@ -100,6 +101,7 @@ function router() {
     }
     const cleanup = matched.route.view(app, matched.params, query);
     activeCleanup = typeof cleanup === 'function' ? cleanup : null;
+    refreshI18n();
   } catch (error) {
     console.error('Failed to render route:', error);
     updateChrome({ active: null, title: 'Something went wrong' });
@@ -120,6 +122,7 @@ function router() {
 }
 
 initChrome();
+initI18n();
 
 if (!window.location.hash) {
   try {
