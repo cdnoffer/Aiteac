@@ -136,6 +136,8 @@ function slideHTML(slide, lesson, state, category) {
       ? `
             <div class="teach-demo light-scope">
               <div class="teach-demo__label">${icon('flask', 15)} Interactive · ${escapeHTML(meta.title)}</div>
+              ${meta.plain ? `<p class="teach-demo__plain"><strong>In plain words:</strong> ${escapeHTML(meta.plain)}</p>` : ''}
+              ${meta.symbols ? `<details class="teach-demo__symbols"><summary>What the symbols mean</summary><dl>${meta.symbols.map(([sym, meaning]) => `<div><dt>${escapeHTML(sym)}</dt><dd>${escapeHTML(meaning)}</dd></div>`).join('')}</dl></details>` : ''}
               <div class="teach-demo__mount" data-teach-demo="${slide.demo}"></div>
             </div>`
       : useMediaLayout

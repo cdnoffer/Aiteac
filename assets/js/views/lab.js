@@ -1,6 +1,6 @@
 import { icon } from '../icons.js';
 import { updateChrome } from '../chrome.js';
-import { LABS, LAB_BY_ID } from '../demos/meta.js';
+import { DEMO_META, LABS, LAB_BY_ID } from '../demos/meta.js';
 import { mountDemo } from '../demos/index.js';
 import { getLesson } from '../data/lessons/index.js';
 import { $, pad2, renderMath, escapeHTML } from '../utils.js';
@@ -121,12 +121,13 @@ export function renderLabs(app) {
               <span class="lab-card__number">Lab ${pad2(lab.number)}</span>
               <span class="badge badge--muted">${escapeHTML(lab.tag)}</span>
             </div>
-            <h2>${escapeHTML(lab.title)}</h2>
+            <h2><a class="lab-card__title-link" href="#/lab/${lab.id}">${escapeHTML(lab.title)}</a></h2>
             <p class="lab-card__summary">${escapeHTML(lab.summary)}</p>
             <div class="lab-card__controls">
               <div class="lab-card__controls-label">What you can change</div>
               <ul>
-                ${lab.controls.slice(0, 4).map((control) => `<li>${icon('check', 14)}<span>${escapeHTML(control)}</span></li>`).join('')}
+                ${lab.controls.slice(0, 2).map((control) => `<li>${icon('check', 14)}<span>${escapeHTML(control)}</span></li>`).join('')}
+                ${lab.controls.length > 2 ? `<li class="lab-card__more">+ ${lab.controls.length - 2} more inside the lab</li>` : ''}
               </ul>
             </div>
             <div class="lab-card__foot">
@@ -206,8 +207,14 @@ export function renderLab(app, params) {
           <div class="lab-info-main">
             <section class="lab-info-section">
               <div class="eyebrow">What is happening?</div>
+              ${DEMO_META[lab.id] && DEMO_META[lab.id].plain ? `<p class="lab-plain"><strong>In plain words:</strong> ${escapeHTML(DEMO_META[lab.id].plain)}</p>` : ''}
               <h2>The mathematics behind the demonstration</h2>
               <div class="rich-text">${explanation.body}</div>
+              ${DEMO_META[lab.id] && DEMO_META[lab.id].symbols ? `
+              <h3 class="lab-symbols__title">What the symbols mean</h3>
+              <dl class="lab-symbols">
+                ${DEMO_META[lab.id].symbols.map(([sym, meaning]) => `<div><dt>${escapeHTML(sym)}</dt><dd>${escapeHTML(meaning)}</dd></div>`).join('')}
+              </dl>` : ''}
             </section>
             <section class="lab-info-section">
               <div class="eyebrow">Investigate</div>

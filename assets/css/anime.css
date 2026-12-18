@@ -3816,3 +3816,116 @@ button.related-chip:hover {
     font-size: 0.66rem;
   }
 }
+
+/* ---- Lab overview polish: whole-card link, plain-words callouts, focus ring ---- */
+.lab-card {
+  position: relative;
+}
+
+.lab-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab-card__title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.lab-card:hover .lab-card__title-link {
+  color: var(--accent);
+}
+
+.lab-card__controls,
+.lab-card__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.lab-card:has(.lab-card__title-link:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lab-card__more {
+  color: var(--accent);
+  font-weight: 700;
+  list-style: none;
+}
+
+.lab-plain,
+.teach-demo__plain {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+.teach-demo__plain {
+  margin: 8px 0 12px;
+  font-size: 0.95rem;
+}
+
+/* ---- Symbol keys (Lab page and Teaching Mode) ---- */
+.lab-symbols__title {
+  margin-top: 22px;
+}
+
+.lab-symbols {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.lab-symbols > div,
+.teach-demo__symbols dl > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.35fr) 1fr;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.lab-symbols dt,
+.teach-demo__symbols dt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.lab-symbols dd,
+.teach-demo__symbols dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.teach-demo__symbols {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.teach-demo__symbols summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.teach-demo__symbols dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.teach-demo__symbols dl > div {
+  grid-template-columns: minmax(90px, 0.35fr) 1fr;
+  padding: 5px 10px;
+}
