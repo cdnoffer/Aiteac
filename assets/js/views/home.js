@@ -69,7 +69,11 @@ export function renderHome(app) {
           </div>
           <p class="hero__note">No coding experience needed. No account required. Designed for one computer and a projector — and for reading anywhere.</p>
         </div>
-        <div class="hero__visual" data-hero-network></div>
+        <div class="hero__visual-wrap">
+          <div class="hero__visual" data-hero-network></div>
+          <span class="hero-sticker" aria-hidden="true"><strong>${COURSE_STATS.labs}</strong><small>LABS</small></span>
+          <span class="hero-bubble" aria-hidden="true">Ready to build a thinking machine?</span>
+        </div>
       </div>
     </section>
 

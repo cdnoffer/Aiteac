@@ -210,6 +210,17 @@ export function renderLab(app, params) {
               ${DEMO_META[lab.id] && DEMO_META[lab.id].plain ? `<p class="lab-plain"><strong>In plain words:</strong> ${escapeHTML(DEMO_META[lab.id].plain)}</p>` : ''}
               <h2>The mathematics behind the demonstration</h2>
               <div class="rich-text">${explanation.body}</div>
+              ${DEMO_META[lab.id] && DEMO_META[lab.id].formulaInfo ? `
+              <h3 class="lab-symbols__title">What each formula does</h3>
+              <div class="formula-info-grid">
+                ${DEMO_META[lab.id].formulaInfo.map((f) => `
+                  <article class="formula-info">
+                    <h4>${escapeHTML(f.title)}</h4>
+                    <p><strong>What it does:</strong> ${escapeHTML(f.does)}</p>
+                    <p><strong>Where it is used:</strong> ${escapeHTML(f.where)}</p>
+                    <p><strong>What it helps with:</strong> ${escapeHTML(f.helps)}</p>
+                  </article>`).join('')}
+              </div>` : ''}
               ${DEMO_META[lab.id] && DEMO_META[lab.id].symbols ? `
               <h3 class="lab-symbols__title">What the symbols mean</h3>
               <dl class="lab-symbols">

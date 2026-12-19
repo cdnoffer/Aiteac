@@ -25,6 +25,20 @@ export const DEMO_META = {
     tag: 'Interactive demonstration',
     intro: 'Add, drag and remove data points, then tune the line to minimise the mean squared error.',
     plain: 'Draw the straight line that fits the dots best. The gap between each dot and the line is the "error"; the best line makes the total error as small as possible.',
+    formulaInfo: [
+      {
+        title: 'Mean squared error (MSE)',
+        does: 'Gives one score for how badly a line fits the dots. Each gap is squared, then all the squares are averaged.',
+        where: 'Used to judge predictions everywhere: house prices, exam scores, weather models and sports statistics.',
+        helps: 'Comparing two lines and choosing the better one. A smaller MSE means the predictions are closer to reality.',
+      },
+      {
+        title: 'Least-squares line (w and b)',
+        does: 'Calculates the exact slope w and intercept b that make the MSE as small as possible, without guessing.',
+        where: 'Simple statistics software and spreadsheets (the trendline button) use this calculation.',
+        helps: 'Finding the best straight-line rule for a set of data, and checking whether a guessed line was close.',
+      },
+    ],
     symbols: [
       ['x', 'the input number on the horizontal axis (for example, hours studied)'],
       ['y', 'the real output for that input, the height of the dot'],
@@ -44,6 +58,20 @@ export const DEMO_META = {
     tag: 'Interactive demonstration',
     intro: 'Step a weight down the loss curve and watch the effect of the learning rate on convergence.',
     plain: 'The computer tries a number, checks how wrong it is, then nudges the number in the direction that makes it less wrong. The learning rate decides how big each nudge is.',
+    formulaInfo: [
+      {
+        title: 'Loss function J(w)',
+        does: 'Turns one guess for w into a wrongness score. The higher the score, the worse the guess.',
+        where: 'Every learning system has a loss. Spam filters and image recognisers use one to measure their mistakes.',
+        helps: 'Giving the computer a clear target: make this number as small as possible.',
+      },
+      {
+        title: 'Update rule w_new = w − α J′(w)',
+        does: 'Moves the guess a small distance in the downhill direction. The slope J′(w) gives the direction and α sets the size of the step.',
+        where: 'This is gradient descent, the method used to train almost all modern neural networks, including large language models.',
+        helps: 'Letting a machine improve step by step from data, instead of being programmed with exact rules.',
+      },
+    ],
     symbols: [
       ['w', 'the number the computer is trying to improve (the "weight")'],
       ['J(w)', 'the "wrongness score" when the weight is w. Smaller is better'],
@@ -60,6 +88,20 @@ export const DEMO_META = {
     tag: 'Interactive demonstration',
     intro: 'Adjust inputs, weights and bias, choose an activation function and follow the calculation from z to output.',
     plain: 'A neuron adds up its inputs, each multiplied by an importance (weight), then decides how strongly to "fire". Change the numbers and watch the decision change.',
+    formulaInfo: [
+      {
+        title: 'Weighted sum z = Σwᵢxᵢ + b',
+        does: 'Combines all the inputs into one number. Important inputs (large weights) count more, and the bias shifts the total up or down.',
+        where: 'Inside every artificial neuron, so in every neural network: voice assistants, face unlock and recommendation systems.',
+        helps: 'Understanding how a network turns many signals into a single score it can act on.',
+      },
+      {
+        title: 'Activation function y = f(z)',
+        does: 'Decides the neuron output from its score z. Sigmoid squashes any number into 0 to 1; ReLU blocks negative values.',
+        where: 'Used between layers in almost every network. Without it, stacked layers would collapse into one simple layer.',
+        helps: 'Letting networks learn curved, non-straight patterns, such as the XOR problem in the network lab.',
+      },
+    ],
     symbols: [
       ['x₁, x₂, x₃', 'the three input signals (numbers) going into the neuron'],
       ['w₁, w₂, w₃', 'the weights: how important each input is. Negative means "push down"'],
@@ -78,6 +120,14 @@ export const DEMO_META = {
     tag: 'Interactive demonstration',
     intro: 'Change the network structure and inputs, then inspect the forward propagation through every neuron.',
     plain: 'A network is many neurons in layers. Information flows from left to right, and each layer passes its result to the next. Watch the signal travel through the whole network.',
+    formulaInfo: [
+      {
+        title: 'Forward propagation a = σ(Wx + b)',
+        does: 'Passes the inputs through one layer: multiply by the weights, add the biases, then squash. The output becomes the next layer input.',
+        where: 'This is the core calculation of every neural network, run millions of times when a model answers a question or recognises a photo.',
+        helps: 'Following exactly how a network turns an input into an output, one layer at a time.',
+      },
+    ],
     symbols: [
       ['x', 'the list of input numbers (x₁ and x₂) that enter the network'],
       ['W (bold capital)', 'a table of weights: one weight for every connection between two layers'],
@@ -93,6 +143,14 @@ export const DEMO_META = {
     tag: 'Classification laboratory',
     intro: 'Add labelled points, move the query and change K to see how a majority vote shapes the decision boundary.',
     plain: 'To guess the group of a new dot, look at the K dots closest to it and follow the majority. Change K to see how the guessing area changes.',
+    formulaInfo: [
+      {
+        title: 'Euclidean distance d(p, q)',
+        does: 'Measures how far apart two points are, using the straight-line (Pythagoras) distance.',
+        where: 'Used by KNN and many recommendation tools: finding similar songs, films, products or handwritten digits.',
+        helps: 'Deciding which examples count as "nearby", which is the first step of any KNN prediction.',
+      },
+    ],
     symbols: [
       ['K', 'how many nearest neighbours get a vote (for example, K = 3 means the 3 closest dots)'],
       ['p and q', 'two dots. Each one has a position (x, y)'],
@@ -109,6 +167,14 @@ export const DEMO_META = {
     tag: 'Modern AI laboratory',
     intro: 'Select any token to see its attention weights, query and key dot products, softmax distribution and weighted output.',
     plain: 'Each word asks "which other words matter to me?" and gives each one a share of attention. Click a word to see which words it looks at most.',
+    formulaInfo: [
+      {
+        title: 'Scaled dot-product attention',
+        does: 'Scores how well each word query matches every other word key, turns the scores into shares that add to 100%, and mixes the word values using those shares.',
+        where: 'The heart of Transformers: chatbots, translation tools and text summarisers all rely on this calculation.',
+        helps: 'Seeing how a model decides which words are related, for example which earlier word "it" refers to.',
+      },
+    ],
     symbols: [
       ['Q (query)', 'what the chosen word is looking for'],
       ['K (key)', 'what each word "advertises" about itself, so others can find it'],

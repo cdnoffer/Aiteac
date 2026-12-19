@@ -3929,3 +3929,184 @@ button.related-chip:hover {
   grid-template-columns: minmax(90px, 0.35fr) 1fr;
   padding: 5px 10px;
 }
+
+/* ---- Home page: Japanese anime decoration (sky, cobalt, cyan, lavender, mint; no pink) ---- */
+.hero::after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: repeating-linear-gradient(112deg, rgba(37, 99, 235, 0.09) 0 2px, transparent 2px 16px);
+  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent 90%);
+  mask-image: linear-gradient(to right, #000 20%, transparent 90%);
+  pointer-events: none;
+}
+
+.hero__visual-wrap {
+  position: relative;
+}
+
+.hero-sticker {
+  position: absolute;
+  top: -14px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  background: var(--ink);
+  color: var(--ink);
+  clip-path: polygon(50% 0%, 61% 14%, 79% 8%, 80% 27%, 98% 30%, 88% 46%, 100% 62%, 82% 70%, 86% 90%, 67% 88%, 56% 100%, 44% 88%, 27% 96%, 22% 76%, 2% 72%, 12% 56%, 0% 40%, 14% 30%, 10% 10%, 30% 14%);
+  transform: rotate(10deg);
+}
+
+.hero-sticker::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--pop);
+  clip-path: inherit;
+}
+
+.hero-sticker strong,
+.hero-sticker small {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+.hero-sticker strong {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 900;
+}
+
+.hero-sticker small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hero-bubble {
+  position: absolute;
+  left: -18px;
+  bottom: 26px;
+  z-index: 3;
+  max-width: 230px;
+  padding: 11px 15px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.35;
+  transform: rotate(-3deg);
+}
+
+.hero-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 26px;
+  border-top: 13px solid var(--ink);
+  border-right: 10px solid transparent;
+  border-left: 0;
+}
+
+.hero-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 28px;
+  z-index: 1;
+  border-top: 10px solid #ffffff;
+  border-right: 8px solid transparent;
+}
+
+#course-overview .section-head h2,
+#progress .section-head h2,
+#modes .section-head h2 {
+  background: linear-gradient(transparent 60%, var(--pop) 60% 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 4px;
+}
+
+.stat-strip .stat {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.stat-strip .stat:nth-child(2n) {
+  box-shadow: 4px 4px 0 #d1c4ff;
+}
+
+.stat-strip .stat:nth-child(3n) {
+  box-shadow: 4px 4px 0 #9be8db;
+}
+
+@media (max-width: 640px) {
+  .hero-sticker {
+    width: 92px;
+    height: 92px;
+    top: -10px;
+    right: 0;
+  }
+
+  .hero-sticker strong {
+    font-size: 1.8rem;
+  }
+
+  .hero-bubble {
+    left: 0;
+    max-width: 190px;
+    font-size: 0.84rem;
+  }
+}
+
+/* ---- Formula explanation cards (Lab pages) ---- */
+.formula-info-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.formula-info {
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.formula-info:nth-child(2n) {
+  box-shadow: 4px 4px 0 #d1c4ff;
+}
+
+.formula-info h4 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.formula-info p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.formula-info p:last-child {
+  margin-bottom: 0;
+}
